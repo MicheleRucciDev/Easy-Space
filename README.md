@@ -1,21 +1,38 @@
-# EasySpace
+# Sito VATO24
 
-Landing page di [EasySpace](https://micheleruccidev.github.io/Easy-Space/) — sviluppo web, app e identità digitale.
+Sito statico, senza build e senza librerie esterne: si pubblica così com'è (per esempio con GitHub Pages).
 
-## Sviluppo locale
+## In locale
 
 ```bash
-python3 -m http.server 43123
+python3 -m http.server 8000
 ```
 
-Apri [http://127.0.0.1:43123](http://127.0.0.1:43123).
+Poi apri http://127.0.0.1:8000.
 
-## Perché da telefono era tutto bianco
+## File
 
-Su iPhone / browser in-app (WhatsApp, Instagram) la pagina restava bianca per tre cause insieme:
+| File | Contenuto |
+|---|---|
+| `index.html` | testi e struttura |
+| `style.css` | stile, colori e caratteri |
+| `nastro.js` | il nastro dei prodotti: tessere 3D in WebGL2 che scorrono sempre |
+| `film.js` | le scene del domino: l'apertura parte da sola, le altre seguono lo scorrimento |
+| `pagina.js` | menu, titoli, schermate di SuiteASD che scorrono, tessere dei servizi |
+| `film/` | i filmati, senza testo. `-o` orizzontale 1600×900, `-v` verticale 720×1280 |
+| `brand/` | logo in SVG e guida all'identità (`brand/index.html`) |
+| `fonts/` | Red Hat Display e Red Hat Text, licenza OFL |
 
-1. **Script bloccanti in `<head>`** (`cdn.tailwindcss.com` e `unpkg.com/lucide`) prima di qualsiasi CSS. Finché i CDN non rispondevano, il browser mostrava lo sfondo bianco di default.
-2. **Blur GPU pesantissimi** (`filter: blur(140px)` su orbs fissi, `backdrop-filter` sulla navbar sticky, `feGaussianBlur` nell’SVG). Su Safari iOS il compositor va in crash e ridipinge tutta la pagina di bianco.
-3. **Intro a schermo intero** che aspettava `window.load` e, se Lucide andava in errore, bloccava anche lo scroll.
+## Aggiungere o cambiare un prodotto nel nastro
 
-Il fix: CSS scuro immediato, icone in fondo pagina, glow senza blur live su mobile, intro con timeout di sicurezza.
+In `index.html`, dentro `#nastro-lista`, ogni `<li data-facce="...">` è un prodotto: nome, una riga di testo, stato e l'elenco delle immagini delle sue tessere (624×1280, webp). Il nastro si aggiorna da solo.
+
+SuiteSalone, SuiteTavoli, SuiteCantiere e SuiteStudio sono **esempi provvisori**, segnati "In arrivo": vanno sostituiti con i prodotti veri.
+
+## Cambiare le schermate di SuiteASD
+
+Sono in `img/suiteasd/`, formato telefono 624×1280. Basta sostituire i file con lo stesso nome: si aggiornano sia il nastro sia la sezione con le descrizioni. Testi e ordine sono in `index.html`, dentro `.passi`.
+
+## Quando ci sarà il dominio
+
+In `index.html` l'immagine `og:image` va scritta con l'indirizzo completo, altrimenti WhatsApp e i social non mostrano l'anteprima.
