@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>VATO24, prodotti digitali e software su misura</title>
-<meta name="description" content="VATO24 crea gestionali pronti all’uso, come SuiteASD, e costruisce siti web, app, e-commerce e software su misura per aziende e professionisti.">
+<meta name="description" content="VATO24 offre servizi in abbonamento già pronti, come SuiteASD per lo sport, e costruisce siti web, app, e-commerce e software su misura per aziende e professionisti.">
 <meta name="theme-color" content="#050505">
 <meta property="og:title" content="VATO24, prodotti digitali e software su misura">
-<meta property="og:description" content="Gestionali pronti all’uso, siti, app ed e-commerce costruiti da zero.">
+<meta property="og:description" content="Servizi in abbonamento già pronti, siti, app ed e-commerce costruiti da zero.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://micheleruccidev.github.io/Easy-Space/img/og.jpg">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -22,7 +22,7 @@
     <svg viewBox="0 0 64 64" width="30" height="30" aria-hidden="true"><g fill="currentColor"><circle cx="13" cy="14" r="7"/><circle cx="51" cy="14" r="7"/><circle cx="32" cy="52" r="7"/></g><path d="M13 14L32 52L51 14" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/></svg><span>VATO24</span>
   </a>
   <nav id="menu" aria-label="Principale">
-    <a href="#prodotti">Prodotti</a>
+    <a href="#abbonamenti">Abbonamenti</a>
     <a href="#su-misura">Su misura</a>
     <a href="#lavori">Lavori</a>
     <a href="#metodo">Metodo</a>
@@ -37,72 +37,55 @@
   <video muted playsinline preload="auto" aria-hidden="true" tabindex="-1"></video>
   <div class="testo">
     <h1 class="alza">Prodotti digitali e software su misura.</h1>
-    <p>Creiamo gestionali pronti all’uso e costruiamo siti, app e strumenti pensati per la tua attività.</p>
-    <p class="cta"><a class="btn" href="#prodotti">Scopri i prodotti</a> <a class="link" href="#su-misura">Hai un progetto tuo?</a></p>
+    <p>Servizi in abbonamento già pronti, e siti, app e strumenti costruiti da zero per la tua attività.</p>
+    <p class="cta"><a class="btn" href="#abbonamenti">Scopri gli abbonamenti</a> <a class="link" href="#su-misura">Hai un progetto tuo?</a></p>
   </div>
 </section>
 
-<!-- PRODOTTI: per aggiungerne uno al nastro basta un <li> con le sue facce (624×1280) -->
-<section id="prodotti" class="nastro">
+<!-- ABBONAMENTI: ogni categoria è un <li>, con le facce delle sue tessere (624×1280) in data-facce -->
+<section id="abbonamenti" class="nastro">
   <div class="testa">
-    <h2 class="alza">I nostri prodotti, in movimento.</h2>
+    <h2 class="alza">Servizi in abbonamento, già pronti.</h2>
     <button class="pausa" type="button" hidden>Ferma</button>
   </div>
   <canvas aria-hidden="true"></canvas>
+  <p class="intro">Ti abboni, entri e lavori. Niente da costruire e niente da installare: agli aggiornamenti pensiamo noi.</p>
   <ul id="nastro-lista">
-      <li data-facce="img/nastro/suiteasd.webp img/suiteasd/home-m.webp img/suiteasd/cal-m.webp img/suiteasd/quote-m.webp">
-        <button type="button">SuiteASD</button>
-        <p>Tesserati, convocazioni, quote e certificati di una società sportiva.</p>
-        <span class="stato">Quasi pronto</span><a href="#suiteasd">Guardalo da vicino</a>
-      </li>
-      <li data-facce="img/nastro/suitesalone-1.webp img/nastro/suitesalone-2.webp">
-        <button type="button">SuiteSalone</button>
-        <p>L’agenda per parrucchieri ed estetiste.</p>
-        <span class="stato">In arrivo</span>
-      </li>
-      <li data-facce="img/nastro/suitetavoli-1.webp img/nastro/suitetavoli-2.webp">
-        <button type="button">SuiteTavoli</button>
-        <p>Prenotazioni e sala per i ristoranti.</p>
-        <span class="stato">In arrivo</span>
-      </li>
-      <li data-facce="img/nastro/suitecantiere-1.webp img/nastro/suitecantiere-2.webp">
-        <button type="button">SuiteCantiere</button>
-        <p>Ore, materiali e lavori per le imprese edili.</p>
-        <span class="stato">In arrivo</span>
-      </li>
-      <li data-facce="img/nastro/suitestudio-1.webp img/nastro/suitestudio-2.webp">
-        <button type="button">SuiteStudio</button>
-        <p>Pratiche e scadenze per i professionisti.</p>
-        <span class="stato">In arrivo</span>
-      </li>
+    <li class="sport" data-chiaro data-facce="img/nastro/sport-1.webp img/nastro/sport-2.webp img/nastro/sport-3.webp img/nastro/sport-4.webp">
+      <div>
+        <p class="tag"><b>Sport</b><span class="stato">Apre per primo</span></p>
+        <h3><button type="button">SuiteASD</button></h3>
+        <p>Il gestionale online per associazioni e società sportive, di qualsiasi sport. Tiene in ordine iscritti, convocazioni, quote e scadenze dei certificati medici. Dirigenti, allenatori, atleti e genitori entrano dallo stesso posto e ognuno vede ciò che gli serve.</p>
+        <!-- quando la pagina di SuiteASD è online: href con il suo indirizzo e testo "Scopri SuiteASD" -->
+        <a class="btn" href="mailto:vato24italy@gmail.com?subject=Informazioni%20su%20SuiteASD">Chiedi informazioni</a>
+      </div>
+      <div class="icone" aria-hidden="true"><img src="img/sport/pallavolo.svg" alt="" width="700" height="700" class=on><img src="img/sport/calcio.svg" alt="" width="700" height="700"><img src="img/sport/basket.svg" alt="" width="700" height="700"><img src="img/sport/tennis.svg" alt="" width="700" height="700"><img src="img/sport/rugby.svg" alt="" width="700" height="700"><img src="img/sport/tennistavolo.svg" alt="" width="700" height="700"></div>
+    </li>
+    <li data-facce="img/nastro/bellezza-1.webp img/nastro/bellezza-2.webp">
+      <svg class="punti" viewBox="0 0 60 60" aria-hidden="true"><circle cx="10" cy="10" r="6"/><circle cx="50" cy="50" r="6"/></svg>
+      <p class="tag"><b>Bellezza</b></p>
+      <h3><button type="button" aria-label="Bellezza, in arrivo">In arrivo</button></h3>
+      <p>Agenda e clienti per parrucchieri e centri estetici.</p>
+    </li>
+    <li data-facce="img/nastro/ristorazione-1.webp img/nastro/ristorazione-2.webp">
+      <svg class="punti" viewBox="0 0 60 60" aria-hidden="true"><circle cx="10" cy="10" r="6"/><circle cx="30" cy="30" r="6"/><circle cx="50" cy="50" r="6"/></svg>
+      <p class="tag"><b>Ristorazione</b></p>
+      <h3><button type="button" aria-label="Ristorazione, in arrivo">In arrivo</button></h3>
+      <p>Sala e prenotazioni per ristoranti e locali.</p>
+    </li>
+    <li data-facce="img/nastro/edilizia-1.webp img/nastro/edilizia-2.webp">
+      <svg class="punti" viewBox="0 0 60 60" aria-hidden="true"><circle cx="10" cy="10" r="6"/><circle cx="50" cy="10" r="6"/><circle cx="10" cy="50" r="6"/><circle cx="50" cy="50" r="6"/></svg>
+      <p class="tag"><b>Edilizia</b></p>
+      <h3><button type="button" aria-label="Edilizia, in arrivo">In arrivo</button></h3>
+      <p>Ore, materiali e cantieri per le imprese edili.</p>
+    </li>
+    <li data-facce="img/nastro/studi-1.webp img/nastro/studi-2.webp">
+      <svg class="punti" viewBox="0 0 60 60" aria-hidden="true"><circle cx="10" cy="10" r="6"/><circle cx="50" cy="10" r="6"/><circle cx="30" cy="30" r="6"/><circle cx="10" cy="50" r="6"/><circle cx="50" cy="50" r="6"/></svg>
+      <p class="tag"><b>Studi professionali</b></p>
+      <h3><button type="button" aria-label="Studi professionali, in arrivo">In arrivo</button></h3>
+      <p>Pratiche e scadenze per i professionisti.</p>
+    </li>
   </ul>
-</section>
-
-<section id="suiteasd" class="prodotto" aria-labelledby="t-suiteasd">
-  <div class="testa">
-    <h2 id="t-suiteasd" class="alza">SuiteASD fa funzionare la tua società sportiva.</h2>
-    <p>Dirigenti, allenatori, atleti e genitori usano la stessa app, e ognuno vede solo ciò che gli serve.</p>
-  </div>
-  <!-- una voce e una schermata per passo, nello stesso ordine -->
-  <div class="passi">
-    <ul class="voci">
-      <li><h3>Apri e sai cosa fare</h3><p>Iscrizioni nuove, documenti scaduti, quote da incassare: la pagina iniziale mette in fila ciò che richiede attenzione.</p></li>
-      <li><h3>Le convocazioni partono da sole</h3><p>L’avviso arriva prima della gara e l’allenatore vede subito chi c’è e chi manca.</p></li>
-      <li><h3>La famiglia risponde dal telefono</h3><p>Atleti e genitori confermano la presenza in un attimo, senza messaggi da rincorrere.</p></li>
-      <li><h3>Tutti i tesserati, in ordine</h3><p>Squadre, dati e documenti di ogni persona in un solo posto, con ricerca e filtri.</p></li>
-      <li><h3>Le quote sotto controllo</h3><p>Quanto è entrato, quanto manca, chi è in ritardo. Registri il pagamento e la ricevuta è fatta.</p></li>
-      <li><h3>Certificati senza sorprese</h3><p>Sai chi è in regola, chi sta per scadere e chi manca. Con il certificato scaduto l’atleta non è convocabile.</p></li>
-    </ul>
-    <ul class="schermate">
-      <li><img src="img/suiteasd/home-m.webp" alt="Schermata di SuiteASD: La pagina iniziale con le cose da fare" width="624" height="1280" loading="lazy"></li>
-      <li><img src="img/suiteasd/cal-m.webp" alt="Schermata di SuiteASD: Una partita con le conferme degli atleti" width="624" height="1280" loading="lazy"></li>
-      <li><img src="img/suiteasd/resp-m.webp" alt="Schermata di SuiteASD: Il genitore conferma la presenza alla partita" width="624" height="1280" loading="lazy"></li>
-      <li><img src="img/suiteasd/tess-m.webp" alt="Schermata di SuiteASD: L’elenco dei tesserati" width="624" height="1280" loading="lazy"></li>
-      <li><img src="img/suiteasd/quote-m.webp" alt="Schermata di SuiteASD: La situazione di una quota" width="624" height="1280" loading="lazy"></li>
-      <li><img src="img/suiteasd/scad-m.webp" alt="Schermata di SuiteASD: Lo stato dei certificati medici" width="624" height="1280" loading="lazy"></li>
-    </ul>
-  </div>
-  <p class="cta"><a class="btn" href="https://wa.me/393925309506?text=Ciao!%20Vorrei%20sapere%20di%20pi%C3%B9%20su%20SuiteASD">Chiedi di SuiteASD</a> <span class="nota">In fase di completamento. Schermate reali, con dati dimostrativi.</span></p>
 </section>
 
 <section class="scena" data-film="rialza" data-chiaro=".44">
@@ -201,12 +184,24 @@
 
 <section id="contatti" class="contatti" data-chiaro>
   <h2 class="alza">Il primo tassello è un messaggio.</h2>
-  <p>Nessun modulo da compilare: scegli il canale che preferisci e parli direttamente con noi.</p>
-  <ul>
-    <li><a href="https://wa.me/393925309506?text=Ciao!%20Ho%20visto%20il%20sito%20VATO24%20e%20vorrei%20informazioni%20per%20un%20progetto" target="_blank" rel="noopener"><span>WhatsApp</span><b>Scrivici ora</b></a></li>
-    <li><a href="mailto:michelerucci64@gmail.com?subject=Richiesta%20per%20VATO24"><span>Email</span><b>michelerucci64@gmail.com</b></a></li>
-    <li><a href="tel:+393925309506"><span>Telefono</span><b>+39 392 530 9506</b></a></li>
-  </ul>
+  <p>Raccontaci cosa ti serve, anche in due righe.</p>
+  <a class="posta" href="mailto:vato24italy@gmail.com?subject=Richiesta%20per%20VATO24"><b>vato24italy<wbr>@gmail.com</b><span>Scrivici una mail</span></a>
+</section>
+
+<section id="social" class="social">
+  <div class="invito">
+    <h2 class="alza">Il resto lo raccontiamo su Instagram.</h2>
+    <a class="btn" href="https://www.instagram.com/vato24italy" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r=".6" fill="currentColor"/></svg>Segui @vato24italy</a>
+  </div>
+  <a class="fila" href="https://www.instagram.com/vato24italy" target="_blank" rel="noopener" aria-label="Apri il profilo Instagram vato24italy">
+    <ul>
+      <li><img src="img/instagram/non-partiamo-dal-codice.webp" alt="Non partiamo mai dal codice" width="720" height="900" loading="lazy"></li>
+      <li><img src="img/instagram/ce-lhai-anche-tu.webp" alt="Ce l’hai anche tu, vero?" width="720" height="900" loading="lazy"></li>
+      <li><video src="film/instagram.mp4" poster="film/instagram.webp" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></li>
+      <li><img src="img/instagram/ci-scrivi-e-poi.webp" alt="Ci scrivi. E poi?" width="720" height="900" loading="lazy"></li>
+      <li><img src="img/instagram/e-tu-parti.webp" alt="E tu, parti?" width="720" height="900" loading="lazy"></li>
+    </ul>
+  </a>
 </section>
 </main>
 

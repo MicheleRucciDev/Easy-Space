@@ -1,18 +1,13 @@
-/* Il nastro dei prodotti: tessere 3D che scorrono sempre (WebGL2, nessuna libreria).
-   I prodotti si leggono dall'elenco #nastro-lista in index.html:
+/* Il nastro degli abbonamenti: tessere 3D che scorrono sempre (WebGL2, nessuna libreria).
+   Le categorie si leggono dall'elenco #nastro-lista in index.html:
    ogni <li data-facce="a.webp b.webp"> aggiunge le sue tessere al giro. */
 (() => {
-  const root = document.getElementById('prodotti'), cv = root.querySelector('canvas');
+  const root = document.getElementById('abbonamenti'), cv = root.querySelector('canvas');
   const items = [...root.querySelectorAll('#nastro-lista li')], btn = root.querySelector('.pausa');
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const gl = cv.getContext('webgl2', { antialias: true, alpha: false });
   const flat = () => {
     root.classList.add('piatto');
-    items.forEach(li => {
-      const d = document.createElement('div'); d.className = 'facce';
-      li.dataset.facce.split(' ').forEach(s => { const i = new Image(); i.src = s; i.alt = ''; i.loading = 'lazy'; d.append(i); });
-      li.prepend(d);
-    });
   };
   if (!gl) return flat();
 
@@ -176,7 +171,7 @@
   cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
 
   const go = k => { const d = mod(first[k] - u + N / 2, N) - N / 2; goal = u + d; if (calm) { u = goal; goal = null; draw(); } };
-  items.forEach((li, k) => li.querySelector('button').addEventListener('click', () => go(k)));
+  items.forEach((li, k) => li.querySelector('button').addEventListener('click', () => { go(k); if (cv.getBoundingClientRect().bottom < innerHeight * .5) root.scrollIntoView({ behavior: calm ? 'auto' : 'smooth' }); }));
   const lab = () => { btn.textContent = stop ? 'Fai scorrere' : 'Ferma'; };
   btn.hidden = false; lab(); btn.addEventListener('click', () => { stop = !stop; v = 0; lab(); });
   window.__nastro = { set: x => { u = x; draw(); }, play };

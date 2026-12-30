@@ -16,23 +16,26 @@ Poi apri http://127.0.0.1:8000.
 |---|---|
 | `index.html` | testi e struttura |
 | `style.css` | stile, colori e caratteri |
-| `nastro.js` | il nastro dei prodotti: tessere 3D in WebGL2 che scorrono sempre |
+| `nastro.js` | il nastro degli abbonamenti: tessere 3D in WebGL2 che scorrono sempre |
 | `film.js` | le scene del domino: l'apertura parte da sola, le altre seguono lo scorrimento |
-| `pagina.js` | menu, titoli, schermate di SuiteASD che scorrono, tessere dei servizi |
+| `pagina.js` | menu, titoli, tessere dei servizi, video di Instagram |
 | `film/` | i filmati, senza testo. `-o` orizzontale 1600×900, `-v` verticale 720×1280 |
+| `sorgenti/` | da dove nascono immagini e filmati (non serve per pubblicare il sito) |
 | `brand/` | logo in SVG e guida all'identità (`brand/index.html`) |
 | `fonts/` | Red Hat Display e Red Hat Text, licenza OFL |
 
-## Aggiungere o cambiare un prodotto nel nastro
+## Aggiungere una categoria di abbonamento
 
-In `index.html`, dentro `#nastro-lista`, ogni `<li data-facce="...">` è un prodotto: nome, una riga di testo, stato e l'elenco delle immagini delle sue tessere (624×1280, webp). Il nastro si aggiorna da solo.
+In `index.html`, dentro `#nastro-lista`, ogni `<li>` è una categoria: punti del domino, nome, una riga di testo, stato. In `data-facce` ci sono le immagini delle sue tessere (624×1280, webp): il nastro si aggiorna da solo. Quando una categoria apre, al posto del titolo "In arrivo" metti il nome della piattaforma e il collegamento. Le immagini si disegnano in `sorgenti/facce.html`.
 
-SuiteSalone, SuiteTavoli, SuiteCantiere e SuiteStudio sono **esempi provvisori**, segnati "In arrivo": vanno sostituiti con i prodotti veri.
+## Card di SuiteASD
 
-## Cambiare le schermate di SuiteASD
+"Sport" è l'etichetta, il titolo è il nome della piattaforma. Quando la pagina di SuiteASD è online, nel pulsante della card sostituisci l'indirizzo `mailto:` con il suo. Le icone in `img/sport/` cambiano da sole: si disegnano con `sorgenti/icone-sport.py`.
 
-Sono in `img/suiteasd/`, formato telefono 624×1280. Basta sostituire i file con lo stesso nome: si aggiornano sia il nastro sia la sezione con le descrizioni. Testi e ordine sono in `index.html`, dentro `.passi`.
+## Instagram
+
+Le tessere della sezione social sono immagini in `img/instagram/` e il video `film/instagram.mp4`: non sono collegate al profilo, si cambiano a mano. Così il sito resta senza cookie.
 
 ## Quando ci sarà il dominio
 
-In `index.html` l'immagine `og:image` va scritta con l'indirizzo completo, altrimenti WhatsApp e i social non mostrano l'anteprima.
+In `index.html` l'immagine `og:image` va aggiornata con il nuovo indirizzo completo.

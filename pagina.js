@@ -1,4 +1,4 @@
-/* Menu, titoli che si alzano come tessere, schermate di SuiteASD, tessere che si girano. */
+/* Menu, titoli che si alzano come tessere, servizi che si girano, video di Instagram. */
 (() => {
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const root = document.documentElement, menu = document.getElementById('menu'), open = document.getElementById('apri');
@@ -25,27 +25,20 @@
     });
   }
 
-  // SuiteASD: le schermate salgono con la pagina, si alzano e si coricano come tasselli
-  document.querySelectorAll('.passi').forEach(box => {
-    const t = [...box.querySelectorAll('.voci li')], s = [...box.querySelectorAll('.schermate li')], voci = box.querySelector('.voci');
-    let act = -1, raf = 0;
-    const move = () => {
-      raf = 0; const top = voci.offsetWidth > box.offsetWidth * .8 ? voci.offsetHeight : 0, mid = top + (innerHeight - top) / 2;
-      let best = 0, near = 1e9;
-      s.forEach((li, i) => {
-        const r = li.getBoundingClientRect(), d = (r.top + r.height / 2 - mid) / innerHeight;
-        if (Math.abs(d) < near) { near = Math.abs(d); best = i; }
-        if (calm || Math.abs(d) > 1.6) return;
-        const q = Math.max(0, Math.abs(d) - .12), im = li.firstElementChild;
-        im.style.transform = q ? `rotateX(${(d > 0 ? -1 : 1) * Math.min(62, q * 78)}deg)` : 'none';
-        im.style.transformOrigin = d > 0 ? '50% 0' : '50% 100%';
-        im.style.filter = `brightness(${Math.max(.25, 1 - q * 1.1)})`;
-      });
-      if (best !== act) { act = best; t.forEach((x, i) => { x.classList.toggle('on', i === act); x.classList.toggle('prima', i < act); }); }
-    };
-    addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(move); }, { passive: true });
-    addEventListener('resize', move); move();
-  });
+  // icone degli sport: cambiano da sole finché si vedono; "Ferma" le blocca insieme al nastro
+  const icone = document.querySelector('.icone');
+  if (icone && !calm) {
+    const im = [...icone.children], stop = document.querySelector('.pausa'); let k = 0, vista = false;
+    new IntersectionObserver(e => { vista = e[0].isIntersecting; }, { threshold: .25 }).observe(icone);
+    setInterval(() => {
+      const n = (k + 1) % im.length; if (!vista || document.hidden || !im[n].complete || stop.textContent !== 'Ferma') return;
+      im.forEach((f, i) => { f.className = i === k ? 'via' : i === n ? 'on' : ''; }); k = n;
+    }, 2200);
+  }
+
+  // il video fra le tessere di Instagram parte solo quando si vede
+  const clip = document.querySelector('.fila video');
+  if (clip && !calm) new IntersectionObserver(e => { if (e[0].isIntersecting) clip.play().catch(() => {}); else clip.pause(); }, { threshold: .3 }).observe(clip);
 
   // servizi: il problema si gira e diventa la soluzione
   const flip = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { flip.unobserve(e.target); setTimeout(() => e.target.classList.add('girata'), calm ? 0 : 700 + 260 * e.target.dataset.n); } }), { threshold: .6 });
